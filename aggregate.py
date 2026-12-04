@@ -63,3 +63,22 @@ print("Percentage above average:", percentage)
 
 # December generated the highest revenue of $199,684.11,
 # which was 26.48% above the average monthly revenue.
+
+# --- Exercise 3 ---
+# How are order values distributed?
+
+plt.figure(figsize=(8, 5))
+plt.hist(df["revenue"], bins=20, color="green", edgecolor="black")
+plt.title("Order Size Distribution")
+plt.xlabel("Revenue per Order ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png", dpi=150)
+plt.show()
+
+print("Mean order size:", df["revenue"].mean())
+print("Median order size:", df["revenue"].median())
+
+# The distribution is right-skewed, so the median of $144.99
+# is a better representation of a typical order than the
+# mean of $409.32 because large orders increase the mean.
