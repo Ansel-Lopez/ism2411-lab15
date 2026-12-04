@@ -82,3 +82,26 @@ print("Median order size:", df["revenue"].median())
 # The distribution is right-skewed, so the median of $144.99
 # is a better representation of a typical order than the
 # mean of $409.32 because large orders increase the mean.
+
+# --- Exercise 4 ---
+# Which product category generates the most revenue?
+
+# A bar chart is appropriate because it compares
+# total revenue across different product categories.
+
+cat_revenue = (df.groupby("product_category")["revenue"]
+               .sum()
+               .reset_index()
+               .sort_values("revenue", ascending=False))
+
+print(cat_revenue)
+
+plt.figure(figsize=(10, 5))
+sns.barplot(data=cat_revenue, x="product_category", y="revenue", color="orange")
+plt.title("Total Revenue by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Revenue ($)")
+plt.xticks(rotation=30, ha="right")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png", dpi=150)
+plt.show()
