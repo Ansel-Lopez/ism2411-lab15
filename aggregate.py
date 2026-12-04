@@ -24,7 +24,7 @@ print(by_region)
 # by_region.plot()
 
 plt.figure(figsize=(10, 5))
-plt.bar(by_region["region"], by_region["revenue"], color="steelblue")
+sns.barplot(data=by_region, x="region", y="revenue", color="steelblue")
 plt.title("Total Revenue by Region")
 plt.xlabel("Region")
 plt.ylabel("Revenue ($)")
@@ -105,3 +105,8 @@ plt.xticks(rotation=30, ha="right")
 plt.tight_layout()
 plt.savefig("charts/q4_custom.png", dpi=150)
 plt.show()
+
+# --- Exercise 5: Seaborn version ---
+# I replaced the Matplotlib bar chart in Exercise 1
+# with a Seaborn bar chart. Seaborn allows me to use
+# the DataFrame and column names directly.
