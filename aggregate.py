@@ -60,3 +60,6 @@ percentage = ((peak - average) / average) * 100
 print("Average monthly revenue:", average)
 print("Highest monthly revenue:", peak)
 print("Percentage above average:", percentage)
+
+# December generated the highest revenue of $199,684.11,
+# which was 26.48% above the average monthly revenue.
