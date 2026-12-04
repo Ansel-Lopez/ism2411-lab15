@@ -32,3 +32,31 @@ plt.tight_layout()
 plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
 plt.show()
 #use seaborn or matplotlib
+
+# --- Exercise 2 ---
+
+# Which month generates the most revenue?
+
+df["month"] = df["order_date"].dt.month
+
+monthly = df.groupby("month")["revenue"].sum().reset_index()
+
+print(monthly)
+
+plt.figure(figsize=(10, 5))
+plt.plot(monthly["month"], monthly["revenue"], marker="o", color="blue")
+plt.title("Monthly Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Revenue ($)")
+plt.xticks(range(1, 13))
+plt.tight_layout()
+plt.savefig("charts/q2_monthly_trend.png", dpi=150)
+plt.show()
+
+average = monthly["revenue"].mean()
+peak = monthly["revenue"].max()
+percentage = ((peak - average) / average) * 100
+
+print("Average monthly revenue:", average)
+print("Highest monthly revenue:", peak)
+print("Percentage above average:", percentage)
