@@ -132,3 +132,25 @@ print(by_region.sort_values("aov", ascending=False))
 # --- Exercise 7 ---
 # Each chart has a section heading, business question,
 # title, axis labels, and a saved PNG file.
+
+# --- Self-Assessment ---
+
+# 1. The four charts have clear titles, axis labels, and
+#    appropriate chart types. These features make it easy
+#    for someone unfamiliar with the dataset to understand
+#    the main findings.
+
+# 2. The South region generated the highest total revenue
+#    of $605,454.95, which was 28.61% above the regional average.
+
+#    December generated the highest monthly revenue of
+#    $199,684.11, which was 26.48% above the monthly average.
+
+#    The mean order size was $409.32, while the median was
+#    $144.99. The distribution is right-skewed, making the
+#    median a better representation of a typical order.
+
+# 3. The most challenging parts were calculating the percentage
+#    above average and interpreting the order size distribution.
+#    This lab helped me understand how to group data, create
+#    charts, and communicate business findings.
