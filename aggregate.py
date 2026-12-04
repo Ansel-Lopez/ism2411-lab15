@@ -3,6 +3,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 # --- Exercise 1 ---
+# Which region generates the most revenue?
+
 df = pd.read_csv('data/clean_sales.csv', parse_dates=['order_date'])
 
 print(df.groupby('region')['revenue'].sum().reset_index())    
@@ -34,7 +36,6 @@ plt.show()
 #use seaborn or matplotlib
 
 # --- Exercise 2 ---
-
 # Which month generates the most revenue?
 
 df["month"] = df["order_date"].dt.month
@@ -110,3 +111,24 @@ plt.show()
 # I replaced the Matplotlib bar chart in Exercise 1
 # with a Seaborn bar chart. Seaborn allows me to use
 # the DataFrame and column names directly.
+
+# --- Exercise 6 ---
+
+by_region = df.groupby("region").agg({
+    "revenue": "sum",
+    "order_id": "count"
+}).reset_index()
+
+by_region["aov"] = by_region["revenue"] / by_region["order_id"]
+
+print(by_region)
+
+print(by_region.sort_values("order_id", ascending=False))
+print(by_region.sort_values("aov", ascending=False))
+
+# The South region has the most orders with 1,465 orders.
+# The North region has the highest average order value of $454.00.
+
+# --- Exercise 7 ---
+# Each chart has a section heading, business question,
+# title, axis labels, and a saved PNG file.
